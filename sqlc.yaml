@@ -1,0 +1,10 @@
+version: "2"
+sql:
+  - schema: "sql/schema"
+    queries: "sql/queries"
+    engine: "postgresql"
+    database:
+      uri: "postgres://postgres:Kronos2011!@localhost:5432/rssagg"
+    gen:
+      go:
+        out: "internal/database"
