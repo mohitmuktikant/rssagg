@@ -10,10 +10,10 @@ import (
 	"github.com/go-chi/chi"
 	"github.com/go-chi/cors"
 	"github.com/joho/godotenv"
-	"github.com/mohitmuktikant/rssag/internal/database"
+	"github.com/mohitmuktikant/rssagg/internal/database"
 
 	_ "github.com/lib/pq"
-)	
+)
 
 type apiConfig struct {
 	DB *database.Queries
@@ -39,7 +39,7 @@ func main() {
 
 	database.New(conn)
 
-	apiCfg := apiConfig {
+	apiCfg := apiConfig{
 		DB: database.New(conn),
 	}
 
@@ -57,13 +57,14 @@ func main() {
 	v1Router := chi.NewRouter()
 	v1Router.Get("/healthz", handlerReadiness)
 	v1Router.Get("/err", handlerErr)
-	v1Router.Post("/users", apiCfg.handlerCreateUser)
+	v1Router.Post("/users", apiCfg.handlerUsersCreate)
+	v1Router.Get("/users", apiCfg.handlerUsersGet)
 
 	router.Mount("/v1", v1Router)
 
-	srv := &http.Server {
+	srv := &http.Server{
 		Handler: router,
-		Addr: ":" + portString,
+		Addr:    ":" + portString,
 	}
 
 	log.Printf("Server starting on port %v", portString)

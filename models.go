@@ -1,22 +1,26 @@
 package main
 
 import (
-	"database/sql"
+	"time"
 
 	"github.com/google/uuid"
 	"github.com/mohitmuktikant/rssagg/internal/database"
 )
 
 type User struct {
-	ID        uuid.NullUUID `json:"id"`
-	CreatedAt sql.NullTime `json:"created_at"`
-	UpdatedAt sql.NullTime `json:"updated_at"`
-	Name      sql.NullString `json:"name"`
+	ID        uuid.UUID `json:"id"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
+	Name      string    `json:"name"`
+	APIKey    string    `json:"api_key"`
 }
 
-func databaseUserToUser(dbUser database.User) User {
-	return User {
-		ID: dbUser.ID,
-
+func databaseUserToUser(user database.User) User {
+	return User{
+		ID:        user.ID,
+		CreatedAt: user.CreatedAt,
+		UpdatedAt: user.UpdatedAt,
+		Name:      user.Name,
+		APIKey:    user.ApiKey,
 	}
 }

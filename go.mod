@@ -1,4 +1,4 @@
-module github.com/mohitmuktikant/rssag
+module github.com/mohitmuktikant/rssagg
 
 go 1.25.5
 
